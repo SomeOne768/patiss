@@ -1,0 +1,8 @@
+form:
+  constraints:
+    ha_names: 'Ces faux noms ne sont pas autorisés par H.A'
+    age: 'Vous devez être majeur'
+    three_repeated_chars: 'Les noms ne peuvent contenir trois caractères identiques à la suite'
+    no_digits_allowed: 'Les noms ne peuvent contenir de chiffre'
+    no_vowel: 'Les noms doivent contenir au moins une voyelle'
+    name_and_firstname_different: 'Le prénom et le nom doivent être différents'
