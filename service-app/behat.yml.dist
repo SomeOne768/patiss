@@ -9,3 +9,7 @@ default:
       bootstrap: tests/bootstrap.php
       kernel:
         environment: test
+    Behat\MinkExtension:
+      sessions:
+        symfony:
+          symfony: ~
