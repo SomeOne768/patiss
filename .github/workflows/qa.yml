@@ -120,5 +120,5 @@ jobs:
         run: |
           php bin/phpunit --colors=always
           php bin/phpunit --colors=always --group functional
-          php vendor/bin/behat --config=behat.yml
+          php vendor/bin/behat --config=behat.yml.dist
         working-directory: service-app
