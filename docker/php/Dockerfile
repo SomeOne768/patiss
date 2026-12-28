@@ -26,7 +26,7 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
         opcache \
         gd \
     && pecl install redis xdebug \
-    && docker-php-ext-enable redis \
-    && printf 'xdebug.mode=off\n' > /usr/local/etc/php/conf.d/zz-xdebug.ini
+    && docker-php-ext-enable redis xdebug
+    # xdebug is disabled by default, enable it per-command with XDEBUG_MODE=debug|coverage
 
 WORKDIR /var/www/html

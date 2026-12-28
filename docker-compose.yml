@@ -4,6 +4,9 @@ services:
       context: .
       dockerfile: docker/php/Dockerfile
     container_name: patiss_php
+    environment:
+      # xdebug installed but off by default; use XDEBUG_MODE=coverage make phpunit etc. to enable
+      XDEBUG_MODE: off
     volumes:
       - ./service-app:/var/www/html
     working_dir: /var/www/html
