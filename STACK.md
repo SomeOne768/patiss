@@ -17,7 +17,7 @@ Outillage inspiré du projet HAL (monorepo CCSD), adapté à un service unique (
 | `php` | `php:8.4-fpm` custom (gd, redis, xdebug, intl, pdo_mysql, zip, opcache, fileinfo) + composer embarqué |
 | `nginx` | `nginx:alpine` + certificats mkcert → `https://patiss.local` (ports 80/443) |
 | `mysql` | `mysql:8.0` (port 3306 exposé, healthcheck) |
-| `redis` | cache, sessions, transport Messenger — **interne uniquement** (aucun port exposé) |
+| `redis` | cache applicatif (`cache.app`) + transport Messenger async — **interne uniquement** (aucun port exposé). Sessions sur fichiers en dev (comme hal) |
 | `node` | yarn / webpack encore |
 | `phpmyadmin` | UI MySQL (port 8081) |
 

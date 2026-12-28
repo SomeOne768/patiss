@@ -5,11 +5,9 @@ framework:
 
         # The "app" cache stores to the filesystem by default.
         # The data in this cache should persist between deploys.
-        # Other options include:
-
-        # Redis
-        #app: cache.adapter.redis
-        #default_redis_provider: redis://localhost
+        # Here we use the Redis service from docker-compose (internal only).
+        app: cache.adapter.redis
+        default_redis_provider: '%env(REDIS_DSN)%'
 
         # APCu (not recommended with heavy random-write workloads as memory fragmentation can cause perf issues)
         #app: cache.adapter.apcu
