@@ -1,14 +1,17 @@
 #################################
-# Extra tools
+### Extra tools
 #################################
+
+.PHONY: cache-clear cache-pool-clear consume-message
+
+## Clear the Symfony cache
 cache-clear:
-	$(DOCKER_COMPOSE_EXEC_PHP) php bin/console cache:clear
+	$(DOCKER_COMPOSE_EXEC_PHP_CONSOLE) cache:clear
 
+## Clear all the cache pools
 cache-pool-clear:
-	$(DOCKER_COMPOSE_EXEC_PHP) php bin/console c:p:c --all
+	$(DOCKER_COMPOSE_EXEC_PHP_CONSOLE) cache:pool:clear --all
 
-synchro:
-	$(DOCKER_COMPOSE_EXEC_PHP) php bin/console app:sync-ha
-
+## Consume the async Messenger transport (redis)
 consume-message:
-	$(DOCKER_COMPOSE_EXEC_PHP) bin/console messenger:consume --all
+	$(DOCKER_COMPOSE_EXEC_PHP_CONSOLE) messenger:consume async --all
