@@ -1,0 +1,8 @@
+form:
+  constraints:
+    ha_names: 'Those fake names are not allowed by H.A'
+    age: 'You must be up to 18 year-old'
+    three_repeated_chars: "Names cannot contain three identical characters in a row"
+    no_digits_allowed: "Names cannot contain digits"
+    no_vowel: "Names must contain at least one vowel"
+    name_and_firstname_different: 'Name and firstname must be different'
