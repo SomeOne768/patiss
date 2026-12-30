@@ -14,7 +14,7 @@ phpunit-functional:
 
 ## Run the Behat test suite
 behat:
-	$(DOCKER_COMPOSE_EXEC_PHP) php vendor/bin/behat --config=behat.php --format=progress --strict
+	$(DOCKER_COMPOSE_EXEC_PHP) php vendor/bin/behat --config=behat.yml --format=progress --strict
 
 ## Run PHPStan
 phpstan:
