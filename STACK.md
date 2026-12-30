@@ -45,7 +45,7 @@ Commandes principales : `make init`, `make up`, `make down`, `make vendor`, `mak
 ## Tests
 
 - **PHPUnit 12** (groupes unit + `functional`, DAMA DoctrineTestBundle, base `patiss_test` alimentée par le dump)
-- **Behat 4** (config YAML : `behat.yml` local, `behat.yml.dist` commité) + Mink (driver `symfony`) + friends-of-behat/symfony-extension
+- **Behat 4** (config PHP : `behat.php` local, `behat.dist.php` commité) + Mink (driver `symfony`) + friends-of-behat/symfony-extension
 
 ## Frontend
 
@@ -55,7 +55,7 @@ Commandes principales : `make init`, `make up`, `make down`, `make vendor`, `mak
 
 - **GitHub Actions** (`.github/workflows/qa.yml`) :
   - job *code-quality* : cs-fixer `--dry-run`, phpstan, rector `--dry-run`, twigcs, phparkitect
-  - job *tests* : services MySQL + Redis, création DB test via `mysqladmin`, phpunit, phpunit `--group functional`, behat (`--config=behat.yml.dist`)
+  - job *tests* : services MySQL + Redis, création DB test via `mysqladmin`, phpunit, phpunit `--group functional`, behat (`--config=behat.dist.php`)
 
 ## Prévu mais pas encore en place
 

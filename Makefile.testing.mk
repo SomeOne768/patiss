@@ -14,7 +14,8 @@ phpunit-functional:
 
 ## Run the Behat test suite
 behat:
-	$(DOCKER_COMPOSE_EXEC_PHP) php vendor/bin/behat --config=behat.yml --format=progress --strict
+	@if [ ! -f service-app/behat.php ]; then echo "file service-app/behat.php not found"; exit 1; fi
+	$(DOCKER_COMPOSE_EXEC_PHP) php vendor/bin/behat --config=behat.php --format=progress --strict
 
 ## Run PHPStan
 phpstan:
