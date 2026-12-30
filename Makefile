@@ -68,8 +68,7 @@ composer:
 ## Install the PHP dependencies and build the frontend assets
 vendor:
 	$(DOCKER_COMPOSE_EXEC_PHP) composer install --prefer-dist --no-interaction
-	yarn
-	yarn-dev
+	$(MAKE) yarn yarn-dev
 
 ## Validate the composer.json file
 vendor-validate:
