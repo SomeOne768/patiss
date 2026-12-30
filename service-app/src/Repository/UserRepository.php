@@ -5,20 +5,19 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Entity\User;
-use App\Manager\UserManager;
+use App\Manager\UserManagerInterface;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
-use Symfony\Component\Security\Core\User\PasswordUpgraderInterface;
 
 /**
  * @extends ServiceEntityRepository<User>
  */
-final class UserRepository extends ServiceEntityRepository implements PasswordUpgraderInterface
+final class UserRepository extends ServiceEntityRepository implements UserRepositoryInterface
 {
     public function __construct(
         ManagerRegistry $registry,
-        private readonly UserManager $userManager,
+        private readonly UserManagerInterface $userManager,
     ) {
         parent::__construct($registry, User::class);
     }

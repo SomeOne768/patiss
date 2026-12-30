@@ -8,11 +8,10 @@ use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
-use Symfony\Component\Security\Core\User\PasswordUpgraderInterface;
 
 use function sprintf;
 
-final class UserManager implements PasswordUpgraderInterface
+final class UserManager implements UserManagerInterface
 {
     public function __construct(
         private readonly EntityManagerInterface $entityManager,

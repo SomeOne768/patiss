@@ -23,5 +23,9 @@ services:
     Symfony\Component\Security\Http\Authenticator\FormLoginAuthenticator:
         alias: security.authenticator.form_login.main
 
+    # allow autowiring by interface
+    App\Manager\UserManagerInterface: '@App\Manager\UserManager'
+    App\Repository\UserRepositoryInterface: '@App\Repository\UserRepository'
+
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones

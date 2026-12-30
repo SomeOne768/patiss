@@ -6,7 +6,7 @@ namespace App\Auth\Action;
 
 use App\Auth\Form\RegistrationFormType;
 use App\Entity\User;
-use App\Manager\UserManager;
+use App\Manager\UserManagerInterface;
 use LogicException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -26,7 +26,7 @@ final class RegisterAction extends AbstractController
     public function __invoke(
         Request $request,
         UserPasswordHasherInterface $passwordHasher,
-        UserManager $userManager,
+        UserManagerInterface $userManager,
         UserAuthenticatorInterface $userAuthenticator,
         FormLoginAuthenticator $formLoginAuthenticator,
     ): Response {
