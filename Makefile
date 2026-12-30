@@ -4,7 +4,6 @@ include Makefile.frontend.mk
 include Makefile.testing.mk
 include Makefile.security.mk
 include Makefile.extra.mk
-include Makefile.git.mk
 -include Makefile.local.mk
 
 #################################
