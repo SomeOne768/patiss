@@ -1,7 +1,9 @@
 # Patiss
 
-Marketplace de pâtisseries "fait maison / artisanat" — Symfony 7.4 avec Docker, PHP 8.4 et outils de qualité.
+Marketplace de pâtisseries "fait maison / artisanat" — **Symfony 8.2** avec Docker, PHP 8.4 et outils de qualité.
 Base construite à partir du template [symfony-template](https://github.com/SomeOne768/symfony-template).
+
+> 📚 Voir [STACK.md](./STACK.md) pour le détail de la stack (Docker, Makefiles, outils qualité, tests, CI).
 
 > État : fondation (scaffolding). Aucune fonctionnalité métier implémentée. Voir [SPEC.md](./SPEC.md) pour le cahier des charges.
 
@@ -54,21 +56,23 @@ Redémarrez ensuite votre navigateur.
 
 ## Commandes utiles
 
+`make help` liste toutes les commandes disponibles. Les principales :
+
 ```bash
-make up              # (re) start the application
-make php-cs-fixer    # PHP-CS-Fixer
-make phpstan         # PHPStan
-make rector          # Rector
-make twigcs          # TwigCS
-make arkitect        # PHPArkitect
-make qa-core         # Full QA CI
-make qa-test         # Full test CI
-make qa-full         # Full QA + Test CI
-make vendor          # install/build dependencies
+make up              # (re)start the containers
+make down            # stop the containers
+make vendor          # install PHP deps + build frontend assets
 make yarn-watch      # detect changes on css/js files
-make dump-load       # Recreate the db with the data
-make dump-generate   # Update the dump
-make behat           # Run Behat test
+make db-reset        # recreate the DEV database from the dump
+make dump-generate   # update the dump
+make phpunit         # PHPUnit (unit)
+make phpunit-functional  # PHPUnit functional tests
+make behat           # Behat tests
+make qa-core         # code quality: cs-fixer + rector + phpstan + phparkitect + twigcs
+make qa-test         # tests: phpunit + functional + behat
+make qa-full         # qa-core + qa-test
+make security        # composer audit
+make consume-message # consume the async Messenger queue (redis)
 ...
 ```
 

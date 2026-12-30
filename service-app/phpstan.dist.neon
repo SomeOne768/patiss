@@ -23,7 +23,6 @@ parameters:
         return_type: 97
         param_type: 97
         property_type: 97
-        print_suggestions: true
         constant_type: 0
     treatPhpDocTypesAsCertain: false
     reportUnmatchedIgnoredErrors: false

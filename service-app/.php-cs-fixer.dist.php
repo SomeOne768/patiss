@@ -18,7 +18,7 @@ return (new PhpCsFixer\Config())
         '@PSR2' => true,
         '@PSR12' => true,
         '@PSR12:risky' => true,
-        '@PHP82Migration' => true,
+        '@PHP84Migration' => true,
         '@PhpCsFixer:risky' => true,
         '@Symfony:risky' => true,
         '@Symfony' => true,
