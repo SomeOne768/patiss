@@ -16,6 +16,30 @@
         {% endblock %}
     </head>
     <body>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="{{ path('home') }}">Patiss</a>
+                <div class="navbar-nav ms-auto d-flex flex-row gap-3 align-items-center">
+                    {% if app.user %}
+                        <span class="navbar-text">{{ app.user.userIdentifier }}</span>
+                        <a class="nav-link" href="{{ path('app_logout') }}">Déconnexion</a>
+                    {% else %}
+                        <a class="nav-link" href="{{ path('app_login') }}">Connexion</a>
+                        <a class="btn btn-primary btn-sm" href="{{ path('app_register') }}">Inscription</a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert alert-{{ label }} alert-dismissible fade show m-3" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+                </div>
+            {% endfor %}
+        {% endfor %}
+
         {% block body %}{% endblock %}
     </body>
 </html>
